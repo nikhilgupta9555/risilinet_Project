@@ -69,7 +69,7 @@ export interface PacketLog {
 
 export interface WaterSurgeDataPoint {
   time: string;
-  observedElevation: number; // meters
+  observedElevation: number | null; // meters
   predictedElevation: number; // meters
   thresholdDanger: number;
 }

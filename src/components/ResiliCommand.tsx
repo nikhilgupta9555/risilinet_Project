@@ -22,9 +22,9 @@ const createCustomIcon = (color: string, label: string) => {
 
 const sosCriticalIcon = createCustomIcon('#ef4444', 'SOS');
 const sosHighIcon = createCustomIcon('#f97316', 'SOS');
-const nodeIcon = createCustomIcon('#06b6d4', 'NODE');
-const shelterIcon = createCustomIcon('#10b981', 'SHELTER');
-const rescueIcon = createCustomIcon('#3b82f6', 'RESCUE');
+const nodeIcon = createCustomIcon('#06b6d4', 'N');
+const shelterIcon = createCustomIcon('#10b981', 'S');
+const rescueIcon = createCustomIcon('#3b82f6', 'R');
 
 interface ResiliCommandProps {
   nodes: MeshNode[];
@@ -45,9 +45,17 @@ export const ResiliCommand: React.FC<ResiliCommandProps> = ({
   onDispatchRescue,
   onMarkRescued,
 }) => {
-  const [selectedSOS, setSelectedSOS] = useState<CitizenSOS | null>(sosAlerts[0] || null);
+  const [selectedSOSId, setSelectedSOSId] = useState<string | null>(sosAlerts[0]?.id || null);
   const [selectedUnit, setSelectedUnit] = useState<string>(rescueUnits[0]?.id || '');
   const [severityFilter, setSeverityFilter] = useState<string>('ALL');
+
+  const selectedSOS = sosAlerts.find(s => s.id === selectedSOSId) || sosAlerts[0] || null;
+  const assignedRescueUnit = selectedSOS?.assignedUnit
+    ? rescueUnits.find(u => u.name === selectedSOS.assignedUnit)
+    : undefined;
+
+  const totalShelterCapacity = shelters.reduce((acc, curr) => acc + curr.capacity, 0);
+  const totalShelterOccupied = shelters.reduce((acc, curr) => acc + curr.occupied, 0);
 
   const filteredSOS = sosAlerts.filter(s => {
     if (severityFilter === 'ALL') return true;
@@ -98,7 +106,7 @@ export const ResiliCommand: React.FC<ResiliCommandProps> = ({
         <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 flex items-center justify-between">
           <div>
             <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">Safe Shelter Capacity</p>
-            <h3 className="text-2xl font-black text-emerald-400 mt-1">3,500 <span className="text-xs text-slate-400 font-normal">(2,420 occupied)</span></h3>
+            <h3 className="text-2xl font-black text-emerald-400 mt-1">{totalShelterCapacity.toLocaleString()} <span className="text-xs text-slate-400 font-normal">({totalShelterOccupied.toLocaleString()} occupied)</span></h3>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-800/60 flex items-center justify-center">
             <Shield className="w-5 h-5 text-emerald-400" />
@@ -190,7 +198,7 @@ export const ResiliCommand: React.FC<ResiliCommandProps> = ({
                     position={[sos.lat, sos.lng]}
                     icon={sos.severity === 'CRITICAL' ? sosCriticalIcon : sosHighIcon}
                     eventHandlers={{
-                      click: () => setSelectedSOS(sos),
+                      click: () => setSelectedSOSId(sos.id),
                     }}
                   >
                     <Popup>
@@ -222,11 +230,11 @@ export const ResiliCommand: React.FC<ResiliCommandProps> = ({
                   </Marker>
                 ))}
 
-                {selectedSOS && selectedSOS.assignedUnit && (
+                {selectedSOS && assignedRescueUnit && (
                   <Polyline
                     positions={[
                       [selectedSOS.lat, selectedSOS.lng],
-                      [centerLat + 0.01, centerLng - 0.01]
+                      [assignedRescueUnit.lat, assignedRescueUnit.lng]
                     ]}
                     pathOptions={{ color: '#3b82f6', weight: 4, dashArray: '8, 8' }}
                   />
@@ -280,7 +288,7 @@ export const ResiliCommand: React.FC<ResiliCommandProps> = ({
                 return (
                   <div
                     key={sos.id}
-                    onClick={() => setSelectedSOS(sos)}
+                    onClick={() => setSelectedSOSId(sos.id)}
                     className={`p-3 rounded-xl border transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-slate-800/90 border-cyan-500/80 shadow-md ring-1 ring-cyan-500/50'
@@ -316,6 +324,7 @@ export const ResiliCommand: React.FC<ResiliCommandProps> = ({
                         <div className="flex items-center w-full gap-2">
                           <select
                             value={selectedUnit}
+                            onClick={(e) => e.stopPropagation()}
                             onChange={(e) => setSelectedUnit(e.target.value)}
                             className="flex-1 bg-slate-900 text-slate-200 border border-slate-700 rounded-lg text-xs px-2 py-1"
                           >

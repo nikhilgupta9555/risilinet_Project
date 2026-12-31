@@ -79,7 +79,7 @@ export function App() {
     );
   };
 
-  const handleAddSOS = (newSOSData: Omit<CitizenSOS, 'id' | 'timestamp' | 'status'>) => {
+  const handleAddSOS = (newSOSData: Omit<CitizenSOS, 'id' | 'timestamp' | 'status'>): string => {
     const sosId = `SOS-${Math.floor(8000 + Math.random() * 999)}`;
     const createdSOS: CitizenSOS = {
       ...newSOSData,
@@ -100,6 +100,7 @@ export function App() {
       payloadSummary: `EMERGENCY SOS: ${newSOSData.citizenName} | ${newSOSData.peopleCount} victims | Depth: ${newSOSData.waterDepthMeters}m`,
     };
     setPackets(prev => [newPacket, ...prev]);
+    return newPacket.id;
   };
 
   const handleSendTestPacket = (nodeId: string, payload: string) => {

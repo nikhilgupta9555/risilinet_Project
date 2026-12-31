@@ -3,7 +3,7 @@ import type { CitizenSOS } from '../types';
 import { Smartphone, AlertTriangle, ShieldCheck, CheckCircle, Wifi, WifiOff, Radio } from 'lucide-react';
 
 interface ResiliAppProps {
-  onAddSOS: (sos: Omit<CitizenSOS, 'id' | 'timestamp' | 'status'>) => void;
+  onAddSOS: (sos: Omit<CitizenSOS, 'id' | 'timestamp' | 'status'>) => string;
   cellOutageActive: boolean;
 }
 
@@ -16,10 +16,11 @@ export const ResiliApp: React.FC<ResiliAppProps> = ({ onAddSOS, cellOutageActive
   const [waterDepthMeters, setWaterDepthMeters] = useState<number>(1.5);
   const [severity, setSeverity] = useState<'CRITICAL' | 'HIGH' | 'MEDIUM'>('CRITICAL');
   const [submitted, setSubmitted] = useState<boolean>(false);
+  const [lastPacketId, setLastPacketId] = useState<string>('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onAddSOS({
+    const packetId = onAddSOS({
       citizenName,
       phone,
       locationName,
@@ -30,6 +31,7 @@ export const ResiliApp: React.FC<ResiliAppProps> = ({ onAddSOS, cellOutageActive
       waterDepthMeters,
       severity,
     });
+    setLastPacketId(packetId);
     setSubmitted(true);
     setTimeout(() => setSubmitted(false), 5000);
   };
@@ -84,7 +86,7 @@ export const ResiliApp: React.FC<ResiliAppProps> = ({ onAddSOS, cellOutageActive
                   Your SOS packet has been relayed to <span className="font-mono text-cyan-400 font-bold">NODE-03-PANDU</span>. Rescue forces (SDRF/NDRF) have received your GPS coordinates.
                 </p>
                 <div className="text-[10px] text-slate-400 font-mono bg-slate-900 p-2 rounded border border-slate-800">
-                  Packet ID: PKT-{Math.floor(1000 + Math.random() * 9000)} • 2 Hops to Command
+                  Packet ID: {lastPacketId} • 2 Hops to Command
                 </div>
               </div>
             ) : (

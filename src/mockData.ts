@@ -244,6 +244,6 @@ export const WATER_SURGE_HISTORY: WaterSurgeDataPoint[] = [
   { time: '01:00', observedElevation: 50.8, predictedElevation: 50.9, thresholdDanger: 52.0 },
   { time: '01:15', observedElevation: 51.8, predictedElevation: 52.1, thresholdDanger: 52.0 },
   { time: '01:30 (Now)', observedElevation: 52.4, predictedElevation: 53.4, thresholdDanger: 52.0 },
-  { time: '01:45 (Est)', observedElevation: 0, predictedElevation: 54.6, thresholdDanger: 52.0 },
-  { time: '02:00 (Est)', observedElevation: 0, predictedElevation: 55.8, thresholdDanger: 52.0 },
+  { time: '01:45 (Est)', observedElevation: null, predictedElevation: 54.6, thresholdDanger: 52.0 },
+  { time: '02:00 (Est)', observedElevation: null, predictedElevation: 55.8, thresholdDanger: 52.0 },
 ];
