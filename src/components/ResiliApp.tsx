@@ -220,3 +220,4 @@ export const ResiliApp: React.FC<ResiliAppProps> = ({ onAddSOS, cellOutageActive
     </div>
   );
 };
+
