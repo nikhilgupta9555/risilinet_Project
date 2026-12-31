@@ -86,3 +86,4 @@ Agar aap 24-hour physical hackathon ke liye select hote hain:
 > ResiliNet saves lives during critical "Golden Hours" when all internet/mobile networks fail. Built specifically for the riverine topography of the Brahmaputra basin, each node costs under ₹1,500 ($18), making it scalable for District Disaster Management Authorities (DDMA).
 
 
+
