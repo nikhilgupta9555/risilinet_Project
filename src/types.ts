@@ -73,3 +73,4 @@ export interface WaterSurgeDataPoint {
   predictedElevation: number; // meters
   thresholdDanger: number;
 }
+
